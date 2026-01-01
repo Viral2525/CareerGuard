@@ -43,12 +43,13 @@ const saveDB = () => {
 };
 
 const calculateSlab = (salary: number): 'Low' | 'Mid' | 'High' => {
-  if (salary > 100000) return 'High';
+  if (salary >= 100000) return 'High';
   if (salary >= 50000) return 'Mid';
   return 'Low';
 };
 
 const calculatePremium = (salary: number): number => {
+  // Logic: 5% < 50k, 4% for 50-100k, 3.5% >= 100k (1 Lakh)
   if (salary >= 100000) return (salary * 3.5) / 100;
   if (salary >= 50000) return (salary * 4) / 100;
   return (salary * 5) / 100;

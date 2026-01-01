@@ -13,6 +13,10 @@ const PremiumCalculator: React.FC = () => {
 
   useEffect(() => {
     let currentRate = 5;
+    // Calculation Logic as requested:
+    // 5% < 50k
+    // 4% for 50k to 99,999k (prompt says 50-90k, usually slabs cover gaps)
+    // 3.5% > 100k (1 Lakh)
     if (salary >= 100000) {
       currentRate = 3.5;
     } else if (salary >= 50000) {
@@ -46,8 +50,8 @@ const PremiumCalculator: React.FC = () => {
     <div id="calculator" className="py-16 bg-white animate-fade-in-up">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">Estimate Your Protection</h2>
-          <p className="mt-4 text-lg text-slate-600">Calculate your coverage limit based on your current salary.</p>
+          <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">Premium Calculator</h2>
+          <p className="mt-4 text-lg text-slate-600">Calculate your coverage limit and monthly premium based on your current salary.</p>
         </div>
 
         <div className="bg-slate-50 rounded-3xl p-8 shadow-xl border-none grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -104,20 +108,27 @@ const PremiumCalculator: React.FC = () => {
             <div className="flex justify-between items-start mb-6">
               <h3 className="text-emerald-400 font-bold text-xs uppercase tracking-widest">Live Quote</h3>
               <div className="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded-md text-[10px] font-bold border border-emerald-500/20">
-                DYNAMIC PROTECTION
+                {rate}% PREMIUM RATE
               </div>
             </div>
             <div className="space-y-6">
+              <div className="flex justify-between items-center pb-4 border-b border-slate-800">
+                <div>
+                  <span className="text-slate-400 text-sm block">Monthly Premium</span>
+                  <span className="text-[10px] text-emerald-500/70 font-bold uppercase tracking-tighter">({rate}% of Salary)</span>
+                </div>
+                <span className="text-2xl font-bold text-emerald-400">₹{premium.toLocaleString()}</span>
+              </div>
               <div className="flex justify-between items-end pb-4 border-none">
                 <span className="text-slate-400 text-sm">Target Coverage</span>
                 <span className="text-xl font-bold">{months} Months</span>
               </div>
               <div className="flex justify-between items-end border-none">
                 <div className="space-y-1">
-                  <span className="text-slate-400 text-sm block">Max Buyout Payout Benefit</span>
-                  <span className="text-[10px] text-slate-500 font-medium uppercase tracking-widest">Guaranteed Protection Limit</span>
+                  <span className="text-slate-400 text-sm block">Max Buyout Benefit</span>
+                  <span className="text-[10px] text-slate-500 font-medium uppercase tracking-widest">Guaranteed Payout</span>
                 </div>
-                <span className="text-3xl font-extrabold text-emerald-400">₹{(salary * months).toLocaleString()}</span>
+                <span className="text-3xl font-extrabold text-white">₹{(salary * months).toLocaleString()}</span>
               </div>
             </div>
             
